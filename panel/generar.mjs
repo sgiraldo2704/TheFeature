@@ -14,7 +14,7 @@ const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAl
 const inline = s => escape(s).replace(/`([^`]+)`|\*\*(.+?)\*\*/g,
   (_, code, bold) => code ? '<code>' + code + '</code>' : '<strong>' + bold + '</strong>')
 
-function markdown(source) {
+function markdown(source, onRow) {
   if (!source?.trim()) return '<p>Todavía no hay contenido para mostrar.</p>'
   const lines = source.split(/\r?\n/).map(s => s.trim())
   const cells = line => line.replace(/^\||\|$/g, '').split('|').map(s => s.trim())
@@ -35,7 +35,10 @@ function markdown(source) {
     } else if (line.includes('|') && cells(lines[i+1] ?? '').every(s => /^:?-{3,}:?$/.test(s))) {
       html += '<div class="scroll"><table><thead>' + row(line, 'th') + '</thead><tbody>'
       i++
-      while (lines[i+1]?.includes('|')) html += row(lines[++i], 'td')
+      while (lines[i+1]?.includes('|')) {
+        html += row(lines[++i], 'td')
+        onRow?.(cells(line), cells(lines[i]))
+      }
       html += '</tbody></table></div>'
     } else if (list) {
       const ordered = /\d/.test(list[1])
@@ -50,6 +53,30 @@ function markdown(source) {
     } else html += '<p>' + inline(line) + '</p>'
   }
   return html
+}
+
+function securityReview(source) {
+  if (!source?.trim()) return '<p>Sin revisión registrada.</p>'
+  const [intro, ...versions] = ('\n' + source).replace(/^# Seguridad y escalabilidad[ \t]*$/im, '')
+    .split(/(?=^##[ \t]+Versión[ \t]+\d+)/im)
+  const number = block => Number(block.match(/\d+/)[0])
+  versions.sort((a, b) => number(b) - number(a))
+  const latest = new Map()
+  const content = markdown([intro, ...versions].join('\n\n'), (header, row) => {
+    const fields = header.map(s => s.toLowerCase())
+    const field = name => row[fields.indexOf(name)]?.replace(/\*\*|`/g, '').trim()
+    const id = field('id')
+    const state = field('estado')?.toLowerCase().match(/^(resuelto|pendiente|riesgo aceptado)\b/)?.[1]
+    if (id && state && !latest.has(id)) latest.set(id, { state, severity: field('criticidad') })
+  })
+  const findings = [...latest.values()]
+  const pending = findings.filter(f => f.state === 'pendiente')
+  const critical = pending.filter(f => /^cr[ií]tic[oa]$/i.test(f.severity)).length
+  const high = pending.filter(f => /^alt[oa]$/i.test(f.severity)).length
+  const priority = `Críticos: ${critical} · Altos: ${high}`
+  return `<p>Resueltos: ${findings.filter(f => f.state === 'resuelto').length} · Pendientes: ${pending.length}
+    (${critical || high ? `<strong class="bad">${priority}</strong>` : priority}) ·
+    Riesgos aceptados: ${findings.filter(f => f.state === 'riesgo aceptado').length}</p>` + content
 }
 
 function web(value) {
@@ -103,7 +130,8 @@ async function project(folder) {
     .filter(([url]) => url).map(([url, label]) => `<a href="${url}">${label} ↗</a>`).join(' ')
   const tests = report?.trim() ? markdown(report) : '<p>Casos previstos · sin reporte de ejecución</p>' + markdown(cases)
   return { name: escape(field('nombre') || folder), description: escape(field('descripcion')),
-    verdict, steps, links, tests, idea: markdown(idea?.trim() ? idea : plan) }
+    verdict, steps, links, tests, security: securityReview(await read('docs/SEGURIDAD.md')),
+    idea: markdown(idea?.trim() ? idea : plan) }
 }
 
 const projects = []
@@ -121,7 +149,7 @@ const cards = projects.map(({name, steps, verdict}, i) => {
     ${count} de 5 pasos <progress aria-label="Avance" max="5" value="${count}"></progress>
     Pruebas · <b class="${tone}">${verdict}</b></a>`
 }).join('')
-const details = projects.map(({name, description, steps, links, tests, idea}, i) => `
+const details = projects.map(({name, description, steps, links, tests, security, idea}, i) => `
   <article id="p${i}" hidden>
     <a href="#inicio">← Todos los proyectos</a>
     <h1>${name}</h1><p>${description}</p>
@@ -129,6 +157,7 @@ const details = projects.map(({name, description, steps, links, tests, idea}, i)
       `<div class="step">${label}<b class="${done ? 'good' : ''}">${done ? '✓ Listo' : 'Pendiente'}</b></div>`).join('')}</section>
     <section><h2>Ideación</h2>${idea}</section>
     <section><h2>Pruebas</h2>${tests}</section>
+    <section><h2>Seguridad y escalabilidad</h2>${security}</section>
     <section><h2>Enlaces</h2>${links || 'Todavía no hay enlaces disponibles.'}</section>
   </article>`).join('')
 

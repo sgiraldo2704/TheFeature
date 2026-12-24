@@ -20,6 +20,31 @@ async function generate(t, files) {
   return readFile(output, 'utf8')
 }
 
+test('resume cada hallazgo según su versión más reciente y conserva el historial', async t => {
+  const header = '| ID | Criticidad | Hallazgo y riesgo | Estado |\n| --- | --- | --- | --- |'
+  const html = await generate(t, {
+    'uno/thefeature.json': '{}',
+    'uno/docs/SEGURIDAD.md': `## Versión 2
+${header}
+| A | Crítica | <script> | pendiente |
+| B | Alta | acceso | pendiente |
+| C | Baja | demora | riesgo aceptado (por el equipo) |
+
+## Versión 10
+${header}
+| A | Crítica | corregido | resuelto |
+| D | Crítica | datos | pendiente |`
+  })
+  assert.match(html, /Pruebas<\/h2>[^]*Seguridad y escalabilidad<\/h2>[^]*Resueltos: 1 · Pendientes: 2/)
+  assert.match(html, /<strong class="bad">Críticos: 1 · Altos: 1<\/strong>/)
+  assert.match(html, /Riesgos aceptados: 1[^]*Versión 10[^]*Versión 2[^]*<div class="scroll"><table>[^]*&lt;script&gt;/)
+})
+
+test('sin documento de seguridad indica que falta la revisión', async t => {
+  const html = await generate(t, { 'uno/thefeature.json': '{}' })
+  assert.match(html, /Seguridad y escalabilidad<\/h2><p>Sin revisión registrada\.<\/p><\/section>/)
+})
+
 test('muestra las versiones y los cinco pasos con evidencia', async t => {
   const html = await generate(t, {
     'uno/docs/IDEACION.md':'## Versión 1\n- **Idea**\n## Versión 2\n**Estado:** aprobado 2026-12-10',

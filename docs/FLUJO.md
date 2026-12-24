@@ -7,8 +7,8 @@
 5. **Codex:** construye; Claude verifica.
 6. **Skill `actualizar-pruebas`:** casos, historial, pruebas y resultado en `tests/REPORTE.md`.
 7. **Codex:** revisa los cambios (`/codex:review`). Si no se puede invocar, queda dicho en el reporte.
-8. **Agentes de QA y de seguridad/escalabilidad:** aprueban o bloquean.
-9. **Si algo bloquea:** Codex corrige y se repite la revisión. Máximo 2 rondas; después se te pregunta.
+8. **Agente de QA:** aprueba o bloquea. Si bloquea, Codex corrige.
+9. **Asesor de seguridad y escalabilidad:** propone soluciones. Lo crítico y alto vuelve a Codex y a QA; lo demás queda pendiente. Máximo 2 rondas; después se te pregunta. Queda registrado en `docs/SEGURIDAD.md`.
 10. **Skill `documentar-flujo`:** documenta el flujo en el proyecto.
 11. **Claude:** crea el repositorio privado en GitHub, sube el proyecto y entrega qué se construyó, cómo probarlo, revisiones y pendientes.
 12. **Tú:** decides si se publica.
@@ -17,6 +17,7 @@
 ## Documentos de cada proyecto
 - `docs/IDEACION.md`: qué se quiere y por qué. Nace en el paso 2; cada iteración (`iterar-proyecto`) agrega una versión con lo que cambió.
 - `docs/FLUJO.md`: cómo se trabaja.
+- `docs/SEGURIDAD.md`: hallazgos por versión, qué se implementó y qué queda pendiente.
 - `tests/CASOS.md`: qué se prueba.
 - `tests/REPORTE.md`: cómo salió la última ejecución y qué escenarios fallaron.
 
@@ -24,6 +25,6 @@
 `panel/salida/index.html`: vista sencilla de tus proyectos (avance, ideación, pruebas y enlaces). Se regenera al final de cada ciclo, o con `node panel/generar.mjs`.
 
 ## Qué bloquea un despliegue
-- **Instrucción:** no publicar sin pruebas en verde y ambos agentes en APROBADO. Depende de que Claude la siga.
+- **Instrucción:** no publicar sin pruebas en verde, QA en APROBADO y sin hallazgos críticos o altos pendientes. Depende de que Claude la siga.
 - **GitHub Actions:** `pruebas.yml` avisa si fallan las pruebas, pero por sí solo no detiene un despliegue.
 - **Bloqueo real (manual, por proyecto):** en Cloudflare Workers Builds, poner `npm test` como comando de compilación.
