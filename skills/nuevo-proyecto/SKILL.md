@@ -10,10 +10,10 @@ Requerimiento: $ARGUMENTS
 
 Claude orquesta y verifica; Codex (plugin `codex`) escribe el código. Si Codex no está disponible, avisa y pregunta antes de seguir.
 
-1. **Entender.** Pregunta solo lo que cambie el diseño (máximo 4 preguntas). Lo demás decídelo y anótalo como supuesto.
-2. **Definir.** Pregunta la carpeta si no está dada; no escribas sobre un proyecto existente. Mueve la sesión a esa carpeta, o usa rutas absolutas y pásasela a Codex y a los agentes. Crea `docs/REQUERIMIENTO.md`: objetivo, usuarios, alcance, fuera de alcance, criterios de aceptación y supuestos.
-3. **Planear.** Propón arquitectura y tareas pequeñas. Sin otra preferencia: Cloudflare Workers con D1. Espera el visto bueno.
-4. **Preparar.** `git init` y copia de `${CLAUDE_SKILL_DIR}/plantillas/`: `CLAUDE.md` en la raíz, `CASOS.md` en `tests/`, `pruebas.yml` en `.github/workflows/`. Crea un `.gitignore` que excluya secretos y dependencias. El proyecto necesita `npm test` y `package-lock.json`, o el workflow fallará.
+1. **Refinar la idea.** Lee `${CLAUDE_SKILL_DIR}/discovery.md` y sigue su discovery (máximo 15 preguntas) antes de escribir el requerimiento o proponer el plan.
+2. **Definir.** Pregunta la carpeta si no está dada; no escribas sobre un proyecto existente. Mueve la sesión a esa carpeta, o usa rutas absolutas y pásasela a Codex y a los agentes. Crea `docs/IDEACION.md` con la plantilla `${CLAUDE_SKILL_DIR}/plantillas/IDEACION.md`: en la versión 1, la idea inicial textual y el refinamiento (cada pregunta, respuesta, consenso y dependencias, y el requerimiento refinado).
+3. **Planear.** Propón arquitectura y tareas pequeñas. Sin otra preferencia: Cloudflare Workers con D1. Espera el visto bueno y entonces cambia el estado de la versión a `aprobado AAAA-MM-DD`.
+4. **Preparar.** `git init` y copia de `${CLAUDE_SKILL_DIR}/plantillas/`: `CLAUDE.md` en la raíz, `CASOS.md` en `tests/`, `pruebas.yml` en `.github/workflows/`. Crea `thefeature.json` con `nombre`, `descripcion`, `app` (URL, vacía hasta desplegar) y `repo`. Crea un `.gitignore` que excluya secretos y dependencias. El proyecto necesita `npm test` y `package-lock.json`, o el workflow fallará.
 5. **Construir.** Delega cada tarea a `codex:codex-rescue` y verifica el resultado.
 6. **Validar.** Skill `ciclo-desarrollo`. Cada criterio de aceptación debe tener al menos un caso en `tests/CASOS.md`.
 7. **Entregar.** Qué se construyó, cómo probarlo, qué falta para que un fallo bloquee el despliegue (en Workers Builds, `npm test` como comando de compilación), resultado de las revisiones y pendientes. No crees repositorios remotos, hagas push ni despliegues sin que el usuario lo pida.

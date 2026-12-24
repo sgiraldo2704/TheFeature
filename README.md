@@ -18,4 +18,6 @@ claude plugin install thefeature@thefeature
 ## Usar
 En una sesión nueva: `/thefeature:nuevo-proyecto <tu requerimiento>`
 
+Para cambiar un proyecto ya creado: `/thefeature:iterar-proyecto <cambio>`
+
 El flujo está en [docs/FLUJO.md](docs/FLUJO.md).

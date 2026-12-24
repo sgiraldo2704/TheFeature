@@ -14,4 +14,11 @@ description: Actualiza el catálogo de casos de uso y las pruebas automatizadas 
 3. Pide a Codex (subagente `codex:codex-rescue`) las pruebas que falten, con el ID del caso en el nombre. Claude no escribe el código.
 4. Si el proyecto no tiene `npm test` (o su equivalente) ni `.github/workflows/pruebas.yml`, pide a Codex que los cree.
 5. Ejecuta las pruebas. No debilites ni borres una prueba para que pase: si falla por un error real, repórtalo.
-6. Entrega un reporte corto: casos nuevos o cambiados (con el antes y el después de cada cambio), pruebas que pasan y fallan, y casos sin prueba.
+6. Escribe `tests/REPORTE.md` a partir de la salida real de la ejecución, reemplazando el anterior (el historial queda en git):
+   - Fecha, commit (o "sin commit"), comando ejecutado y veredicto: PASÓ o FALLÓ.
+   - Totales: pasan, fallan, pendientes y casos sin prueba.
+   - Tabla de cada caso de `tests/CASOS.md`: ID, escenario y resultado.
+   - Por cada fallo: qué se esperaba, qué ocurrió y archivo y línea.
+   - Qué no se probó (por ejemplo, la interfaz en un navegador).
+   Si las pruebas no se pudieron ejecutar, el veredicto es NO EJECUTADO, con el motivo.
+7. Entrega un resumen corto: veredicto, fallos y casos nuevos o cambiados (con el antes y el después de cada cambio).
