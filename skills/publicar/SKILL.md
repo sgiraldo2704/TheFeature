@@ -19,3 +19,4 @@ Solo cuando el usuario lo pida.
 7. **Secretos.** Si el proyecto necesita una clave, pide al usuario ejecutar `npx wrangler secret put <NOMBRE>` y escribirla él mismo.
 8. **Verificar** que la URL responde, sin crear datos reales.
 9. Anota la URL en `thefeature.json`, commit y push de la configuración, y regenera el panel: `node "${CLAUDE_SKILL_DIR}/../../panel/generar.mjs"`. En un proyecto conectado a Workers Builds, cada push a `main` vuelve a desplegar: incluye `wrangler.toml` y la URL conocida en el push del paso 6, y lo que anotes después déjalo en un commit local.
+10. **Mejoras.** Con el despliegue verificado, pasa la ruta del proyecto al agente `thefeature:asesor-mejoras`. Escribe su reporte en `docs/MEJORAS.md` (una versión por despliegue: fecha, commit y las 5 propuestas con estado `propuesta`, `elegida`, `hecha` o `descartada`) en un commit local, y muéstraselas al usuario. No implementes ninguna: las que elija entran por `thefeature:agregar-cambio`.

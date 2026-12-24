@@ -1,7 +1,7 @@
 # Flujo
 
 1. **Tú:** entregas el requerimiento (`crear-proyecto`).
-2. **Claude y tú:** refinan la idea con un discovery de hasta 15 preguntas, cierran una visión de MVP y una escalable, lo registran en `docs/IDEACION.md` y Claude propone el plan.
+2. **Claude y tú:** refinan la idea con un discovery de hasta 15 preguntas, cierran una visión de MVP y una escalable, y lo registran en `docs/IDEACION.md`. El **agente arquitecto** evalúa las opciones de arquitectura y Claude propone el plan. Si hay pantallas, la **skill `prototipar`** arma un prototipo y el **agente de UX/UI** lo revisa y aplica las mejoras por su cuenta, antes de que apruebes el plan.
 3. **Tú:** apruebas el plan.
 4. **Claude:** prepara la carpeta del proyecto, git y las plantillas.
 5. **Codex:** construye; Claude verifica.
@@ -13,9 +13,13 @@
 11. **Claude:** crea el repositorio privado en GitHub, sube el proyecto y entrega qué se construyó, cómo probarlo, revisiones y pendientes.
 12. **Tú:** decides si se publica.
 13. **Skill `publicar`:** único camino para publicar. Comprueba que el código sea el aprobado, crea la base de datos si hace falta, aplica migraciones, despliega y anota la URL. Las claves las escribes tú.
+14. **Agente asesor de mejoras:** propone 5 mejoras o funciones para la siguiente versión. Tú eliges.
 
 ## Documentos de cada proyecto
 - `docs/IDEACION.md`: qué se quiere y por qué. Nace en el paso 2; cada iteración (`agregar-cambio`) agrega una versión con lo que cambió.
+- `docs/ARQUITECTURA.md`: opciones evaluadas, arquitectura elegida y escalabilidad posible.
+- `docs/UX.md`: decisiones de UX y cambios aplicados al prototipo.
+- `docs/MEJORAS.md`: propuestas por versión desplegada y su estado.
 - `docs/FLUJO.md`: cómo se trabaja.
 - `docs/SEGURIDAD.md`: hallazgos por versión, qué se implementó y qué queda pendiente.
 - `tests/CASOS.md`: qué se prueba.

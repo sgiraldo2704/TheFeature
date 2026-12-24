@@ -15,6 +15,9 @@ El requerimiento tal como lo entregó el usuario, sin reinterpretar.
 
 **Visión escalable** (no se construye aún): hacia dónde crece, qué decisiones de hoy lo permiten y qué señal indica el siguiente paso.
 
+**Arquitectura** (detalle en `docs/ARQUITECTURA.md`)
+- Elegida y por qué:
+
 **Requerimiento refinado del MVP**
 - Objetivo:
 - Usuarios:
