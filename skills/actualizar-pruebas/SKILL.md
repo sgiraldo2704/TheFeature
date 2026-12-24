@@ -5,7 +5,7 @@ description: Actualiza el catálogo de casos de uso y las pruebas automatizadas 
 
 # Actualizar pruebas
 
-1. Mira qué cambió frente a `main` (`git diff main...HEAD`, más `git status` para lo que no tiene commit).
+1. Mira qué cambió: `git diff main` más los archivos nuevos de `git status`. Si el repositorio aún no tiene commits, revisa todo el proyecto.
 2. Actualiza `tests/CASOS.md`: tabla con ID, caso de uso, resultado esperado y archivo de prueba. Cubre el camino feliz, las entradas inválidas, los límites, los permisos y las fallas de dependencias. No borres un caso salvo que la funcionalidad haya desaparecido.
    - Antes de cambiar el caso o su resultado esperado, copia la versión que había a la sección `## Historial` del mismo archivo: ID, fecha del cambio, caso y resultado anteriores, y motivo.
    - Guarda solo las 2 versiones anteriores de cada ID, la más reciente primero; al entrar una tercera, quita la más antigua.
