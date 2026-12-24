@@ -3,7 +3,7 @@
 Plugin de Claude Code: entra un requerimiento, sale un proyecto probado, revisado y documentado.
 
 ## Requisitos
-Claude Code, el plugin `codex` (openai/codex-plugin-cc), Git y Node.
+Claude Code, el plugin `codex` (openai/codex-plugin-cc), Git, Node y GitHub CLI (`gh`) con la sesión iniciada.
 
 ## Instalar
 

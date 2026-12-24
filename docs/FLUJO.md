@@ -10,7 +10,7 @@
 8. **Agentes de QA y de seguridad/escalabilidad:** aprueban o bloquean.
 9. **Si algo bloquea:** Codex corrige y se repite la revisión. Máximo 2 rondas; después se te pregunta.
 10. **Skill `documentar-flujo`:** documenta el flujo en el proyecto.
-11. **Claude:** entrega qué se construyó, cómo probarlo, revisiones y pendientes.
+11. **Claude:** crea el repositorio privado en GitHub, sube el proyecto y entrega qué se construyó, cómo probarlo, revisiones y pendientes.
 12. **Tú:** decides si se publica.
 
 ## Documentos de cada proyecto
