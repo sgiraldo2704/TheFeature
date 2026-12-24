@@ -1,5 +1,5 @@
 ---
-name: documentar-flujo
+name: documentar
 description: Mantiene docs/FLUJO.md, la documentación concisa del ciclo de desarrollo del proyecto. Úsala cuando cambie el flujo de trabajo, una skill, un agente, el CI o la forma de desplegar.
 ---
 

@@ -1,5 +1,5 @@
 ---
-name: actualizar-pruebas
+name: probar
 description: Actualiza el catálogo de casos de uso y las pruebas automatizadas del proyecto. Úsala siempre que se agregue o cambie una funcionalidad, se corrija un error, y antes de publicar o desplegar.
 ---
 
@@ -13,7 +13,7 @@ description: Actualiza el catálogo de casos de uso y las pruebas automatizadas 
    - Los casos nuevos y los cambios de redacción que no alteran el comportamiento no generan historial.
 3. Pide a Codex (subagente `codex:codex-rescue`) las pruebas que falten, con el ID del caso en el nombre. Claude no escribe el código.
 4. Si el proyecto no tiene `npm test` (o su equivalente) ni `.github/workflows/pruebas.yml`, pide a Codex que los cree.
-5. Ejecuta las pruebas. No debilites ni borres una prueba para que pase: si falla por un error real, repórtalo.
+5. Ejecuta las pruebas. No debilites, borres ni marques como pendiente una prueba para que pase: si falla por un error real, repórtalo. Un fallo solo queda como aceptado si el usuario lo dice; anótalo en `tests/CASOS.md` con la fecha.
 6. Escribe `tests/REPORTE.md` a partir de la salida real de la ejecución, reemplazando el anterior (el historial queda en git):
    - Fecha, commit (o "sin commit"), comando ejecutado y veredicto: PASÓ o FALLÓ.
    - Totales: pasan, fallan, pendientes y casos sin prueba.

@@ -16,11 +16,11 @@ claude plugin install thefeature@thefeature
 ```
 
 ## Usar
-En una sesión nueva: `/thefeature:nuevo-proyecto <tu requerimiento>`
+En una sesión nueva: `/thefeature:crear-proyecto <tu requerimiento>`
 
-Para cambiar un proyecto ya creado: `/thefeature:iterar-proyecto <cambio>`
+Para cambiar un proyecto ya creado: `/thefeature:agregar-cambio <cambio>`
 
-Para publicarlo en Cloudflare: `/thefeature:desplegar`
+Para publicarlo en Cloudflare: `/thefeature:publicar`
 
 El flujo está en [docs/FLUJO.md](docs/FLUJO.md).
 

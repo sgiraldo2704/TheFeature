@@ -1,21 +1,21 @@
 # Flujo
 
-1. **Tú:** entregas el requerimiento (`nuevo-proyecto`).
+1. **Tú:** entregas el requerimiento (`crear-proyecto`).
 2. **Claude y tú:** refinan la idea con un discovery de hasta 15 preguntas, cierran una visión de MVP y una escalable, lo registran en `docs/IDEACION.md` y Claude propone el plan.
 3. **Tú:** apruebas el plan.
 4. **Claude:** prepara la carpeta del proyecto, git y las plantillas.
 5. **Codex:** construye; Claude verifica.
-6. **Skill `actualizar-pruebas`:** casos, historial, pruebas y resultado en `tests/REPORTE.md`.
-7. **Codex:** revisa los cambios (`/codex:review`). Si no se puede invocar, queda dicho en el reporte.
+6. **Skill `probar`:** casos, historial, pruebas y resultado en `tests/REPORTE.md`.
+7. **Codex:** revisa los cambios. Si la revisión falla, queda dicho en el reporte.
 8. **Agente de QA:** aprueba o bloquea. Si bloquea, Codex corrige.
 9. **Asesor de seguridad y escalabilidad:** propone soluciones. Lo crítico y alto vuelve a Codex y a QA; lo demás queda pendiente. Máximo 2 rondas; después se te pregunta. Queda registrado en `docs/SEGURIDAD.md`.
-10. **Skill `documentar-flujo`:** documenta el flujo en el proyecto.
+10. **Skill `documentar`:** documenta el flujo en el proyecto y la revisión registra el commit aprobado en `docs/APROBACION.md`.
 11. **Claude:** crea el repositorio privado en GitHub, sube el proyecto y entrega qué se construyó, cómo probarlo, revisiones y pendientes.
 12. **Tú:** decides si se publica.
-13. **Skill `desplegar`:** cuando lo pidas, crea la base de datos si hace falta, aplica migraciones, despliega y anota la URL. Las claves las escribes tú.
+13. **Skill `publicar`:** único camino para publicar. Comprueba que el código sea el aprobado, crea la base de datos si hace falta, aplica migraciones, despliega y anota la URL. Las claves las escribes tú.
 
 ## Documentos de cada proyecto
-- `docs/IDEACION.md`: qué se quiere y por qué. Nace en el paso 2; cada iteración (`iterar-proyecto`) agrega una versión con lo que cambió.
+- `docs/IDEACION.md`: qué se quiere y por qué. Nace en el paso 2; cada iteración (`agregar-cambio`) agrega una versión con lo que cambió.
 - `docs/FLUJO.md`: cómo se trabaja.
 - `docs/SEGURIDAD.md`: hallazgos por versión, qué se implementó y qué queda pendiente.
 - `tests/CASOS.md`: qué se prueba.
@@ -25,6 +25,6 @@
 `panel/salida/index.html`: vista sencilla de tus proyectos (avance, ideación, pruebas y enlaces). Se regenera al final de cada ciclo, o con `node panel/generar.mjs`.
 
 ## Qué bloquea un despliegue
-- **Instrucción:** no publicar sin pruebas en verde, QA en APROBADO y sin hallazgos críticos o altos pendientes. Depende de que Claude la siga.
+- **Instrucción:** `publicar` compara el código con el commit aprobado; no se publica sin pruebas en verde, QA en APROBADO y sin hallazgos críticos o altos pendientes. Depende de que Claude la siga.
 - **GitHub Actions:** `pruebas.yml` avisa si fallan las pruebas, pero por sí solo no detiene un despliegue.
 - **Bloqueo real (manual, por proyecto):** en Cloudflare Workers Builds, poner `npm test` como comando de compilación.
