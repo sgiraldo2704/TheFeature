@@ -1,0 +1,7 @@
+{
+  "name": "thefeature",
+  "owner": { "name": "sgiraldo2704" },
+  "plugins": [
+    { "name": "thefeature", "source": "./", "description": "Ciclo de desarrollo: de un requerimiento a un proyecto." }
+  ]
+}
