@@ -12,6 +12,7 @@
 10. **Skill `documentar-flujo`:** documenta el flujo en el proyecto.
 11. **Claude:** crea el repositorio privado en GitHub, sube el proyecto y entrega qué se construyó, cómo probarlo, revisiones y pendientes.
 12. **Tú:** decides si se publica.
+13. **Skill `desplegar`:** cuando lo pidas, crea la base de datos si hace falta, aplica migraciones, despliega y anota la URL. Las claves las escribes tú.
 
 ## Documentos de cada proyecto
 - `docs/IDEACION.md`: qué se quiere y por qué. Nace en el paso 2; cada iteración (`iterar-proyecto`) agrega una versión con lo que cambió.

@@ -20,4 +20,6 @@ En una sesión nueva: `/thefeature:nuevo-proyecto <tu requerimiento>`
 
 Para cambiar un proyecto ya creado: `/thefeature:iterar-proyecto <cambio>`
 
+Para publicarlo en Cloudflare: `/thefeature:desplegar`
+
 El flujo está en [docs/FLUJO.md](docs/FLUJO.md).
