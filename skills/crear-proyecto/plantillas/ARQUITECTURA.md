@@ -20,9 +20,24 @@ Si solo una era razonable, decirlo y explicar por qué se descartaron las demás
 - **Datos y seguridad:** qué se guarda, quién lo ve.
 - **Servicios externos:**
 
+## Organización del código
+| Módulo o carpeta | Qué hace | De qué depende |
+| --- | --- | --- |
+
+## Cupos y costos por uso
+| Acción | Modelo o servicio | Consumo estimado | Cupo o precio | Cómo reducirlo | Tope y aviso | Medido |
+| --- | --- | --- | --- | --- | --- | --- |
+
+## Riesgos probados
+| Riesgo | Experimento | Resultado y fecha |
+| --- | --- | --- |
+
 ## Escalabilidad posible
 | Etapa | Capacidad estimada | Primer límite | Qué cambiar | Costo | Señal para pasar |
 | --- | --- | --- | --- | --- | --- |
+
+## Revisiones
+Una línea por revisión después de construir: fecha, commit, resultado y pendientes.
 
 ## Cambios
 Una línea por cambio de arquitectura, con fecha y motivo.

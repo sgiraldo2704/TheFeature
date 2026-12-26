@@ -1,14 +1,14 @@
 # Flujo
 
 1. **Tú:** entregas el requerimiento (`crear-proyecto`).
-2. **Claude y tú:** refinan la idea con un discovery de hasta 15 preguntas, cierran una visión de MVP y una escalable, y lo registran en `docs/IDEACION.md`. El **agente arquitecto** evalúa las opciones de arquitectura y Claude propone el plan. Si hay pantallas, la **skill `prototipar`** arma un prototipo y el **agente de UX/UI** lo revisa y aplica las mejoras por su cuenta, antes de que apruebes el plan.
+2. **Claude y tú:** refinan la idea con un discovery de hasta 15 preguntas, cierran una visión de MVP y una escalable, y lo registran en `docs/IDEACION.md`. El **agente arquitecto** evalúa las opciones, sus cupos y costos y los riesgos; tú eliges, lo riesgoso se prueba y Claude propone el plan. Si hay pantallas, la **skill `prototipar`** arma un prototipo y el **agente de UX/UI** lo revisa y aplica las mejoras por su cuenta, antes de que apruebes el plan.
 3. **Tú:** apruebas el plan.
 4. **Claude:** prepara la carpeta del proyecto, git y las plantillas.
 5. **Codex:** construye; Claude verifica.
 6. **Skill `probar`:** casos, historial, pruebas y resultado en `tests/REPORTE.md`.
 7. **Codex:** revisa los cambios. Si la revisión falla, queda dicho en el reporte.
 8. **Agente de QA:** aprueba o bloquea. Si bloquea, Codex corrige.
-9. **Asesor de seguridad y escalabilidad:** propone soluciones. Lo crítico y alto vuelve a Codex y a QA; lo demás queda pendiente. Máximo 2 rondas; después se te pregunta. Queda registrado en `docs/SEGURIDAD.md`.
+9. **Agente arquitecto (revisión) y asesor de seguridad:** el arquitecto compara lo construido con lo aprobado, mira estabilidad, escalabilidad y consumo, y deja `docs/ARQUITECTURA.md` al día; si hubo un desvío, decides tú. El asesor revisa la seguridad (`docs/SEGURIDAD.md`). Lo crítico y alto vuelve a Codex y a QA; lo demás queda pendiente. Máximo 2 rondas; después se te pregunta.
 10. **Skill `documentar`:** documenta el flujo en el proyecto y la revisión registra el commit aprobado en `docs/APROBACION.md`.
 11. **Claude:** crea el repositorio privado en GitHub, sube el proyecto y entrega qué se construyó, cómo probarlo, revisiones y pendientes.
 12. **Tú:** decides si se publica.
@@ -17,7 +17,7 @@
 
 ## Documentos de cada proyecto
 - `docs/IDEACION.md`: qué se quiere y por qué. Nace en el paso 2; cada iteración (`agregar-cambio`) agrega una versión con lo que cambió.
-- `docs/ARQUITECTURA.md`: opciones evaluadas, arquitectura elegida y escalabilidad posible.
+- `docs/ARQUITECTURA.md`: opciones, arquitectura elegida, módulos, cupos y costos, riesgos probados, escalabilidad y revisiones.
 - `docs/UX.md`: decisiones de UX y cambios aplicados al prototipo.
 - `docs/MEJORAS.md`: propuestas por versión desplegada y su estado.
 - `docs/FLUJO.md`: cómo se trabaja.
@@ -29,6 +29,6 @@
 `panel/salida/index.html`: vista sencilla de tus proyectos (avance, ideación, pruebas y enlaces). Se regenera al final de cada ciclo, o con `node panel/generar.mjs`.
 
 ## Qué bloquea un despliegue
-- **Instrucción:** `publicar` compara el código con el commit aprobado; no se publica sin pruebas en verde, QA en APROBADO y sin hallazgos críticos o altos pendientes. Depende de que Claude la siga.
+- **Instrucción:** `publicar` compara el código con el commit aprobado; no se publica sin pruebas en verde, QA en APROBADO y sin hallazgos críticos o altos y con cada desvío de arquitectura aceptado o corregido. Depende de que Claude la siga.
 - **GitHub Actions:** `pruebas.yml` avisa si fallan las pruebas, pero por sí solo no detiene un despliegue.
 - **Bloqueo real (manual, por proyecto):** en Cloudflare Workers Builds, poner `npm test` como comando de compilación.
