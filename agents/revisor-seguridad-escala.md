@@ -1,6 +1,6 @@
 ---
 name: revisor-seguridad-escala
-description: Asesor de seguridad. Úsalo después de que qa-revisor apruebe y antes de publicar o desplegar, o cuando cambien datos, autenticación, APIs o infraestructura.
+description: Asesor de seguridad. Úsalo en paralelo con QA y antes de publicar o desplegar, o cuando cambien datos, autenticación, APIs o infraestructura.
 tools: Read, Grep, Glob, Bash, WebSearch, WebFetch
 model: sonnet
 ---

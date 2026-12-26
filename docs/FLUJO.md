@@ -5,25 +5,24 @@
 3. **Tú:** apruebas el plan.
 4. **Claude:** prepara la carpeta del proyecto, git y las plantillas.
 5. **Codex:** construye; Claude verifica.
-6. **Recorrido y UX:** se usa la aplicación real criterio por criterio; el agente de UX la califica y mejora (mínimo 4 de 5).
-   **Skill `probar`:** casos, historial, pruebas y resultado en `tests/REPORTE.md`.
-7. **Codex:** revisa los cambios. Lo grave se corrige; si la revisión falla, queda dicho en el reporte.
-8. **Agente de QA:** aprueba o bloquea. Si bloquea, Codex corrige.
-9. **Agente arquitecto (revisión) y asesor de seguridad:** el arquitecto compara lo construido con lo aprobado, mira estabilidad, escalabilidad y consumo, y deja `docs/ARQUITECTURA.md` al día; si hubo un desvío, decides tú. El asesor revisa la seguridad (`docs/SEGURIDAD.md`). Lo crítico y alto vuelve a Codex y a QA; lo demás queda pendiente. Máximo 2 rondas; después se te pregunta.
+6. **Recorrido y pruebas:** Claude comprueba los criterios en local y ejecuta `probar`. Registra los resultados en `tests/REPORTE.md`. En prototipo y aplicación, `scripts/capturar.mjs` captura cada estado a 375, 768 y 1280 px. Los fallos se diagnostican de inmediato.
+7. **Revisión en paralelo:** con el código congelado, Claude pasa rutas y base de comparación a Codex, QA, arquitectura, seguridad y UX si hay pantallas. Solo lee código para verificar hallazgos o correcciones. UX entrega solo informe. QA aprueba o bloquea. Tú decides los desvíos de arquitectura.
+8. **Corrección:** Claude consolida los hallazgos y Codex corrige en una tanda. Se repiten pruebas y recorrido afectado. Codex y los revisores afectados verifican en paralelo solo lo cambiado. Máximo dos tandas; después se te pregunta.
+9. **UX:** diseño y primera revisión en Opus. En prototipo y aplicación, cada recalificación abre una llamada nueva en Sonnet con notas previas y capturas de lo afectado (`--solo`), incluidos cambios compartidos. Se conservan las demás notas. Meta de 4/5 en todo.
 10. **Skill `documentar`:** documenta el flujo en el proyecto y la revisión registra el commit aprobado en `docs/APROBACION.md`.
 11. **Claude:** crea el repositorio privado en GitHub, sube el proyecto y entrega qué se construyó, cómo probarlo, revisiones y pendientes.
 12. **Tú:** decides si se publica.
 13. **Skill `publicar`:** único camino para publicar. Comprueba que el código sea el aprobado, crea la base de datos si hace falta, guarda un punto de regreso, aplica migraciones, despliega, comprueba y anota la URL. Las claves las escribes tú.
 14. **Agente asesor de mejoras:** propone 5 mejoras o funciones para la siguiente versión. Tú eliges.
 
-Un arreglo pequeño va por la **vía corta**: prueba que reproduce el fallo, corrección, pruebas, Codex y QA.
+Un arreglo pequeño va por la **vía corta**: prueba que reproduce el fallo, corrección, pruebas, Codex y QA en paralelo.
 
 ## Documentos de cada proyecto
 - `docs/IDEACION.md`: qué se quiere y por qué. Nace en el paso 2; cada iteración (`agregar-cambio`) agrega una versión con lo que cambió.
 - `docs/PRD.md`: recorridos y criterios de aceptación.
 - `docs/DISENO.md`: guía visual y de recorridos.
 - `docs/ARQUITECTURA.md`: opciones, arquitectura elegida, módulos, cupos y costos, riesgos probados, escalabilidad y revisiones.
-- `docs/UX.md`: decisiones de UX y cambios aplicados al prototipo.
+- `docs/UX.md`: decisiones de UX y cambios aplicados al prototipo y a la aplicación.
 - `docs/MEJORAS.md`: propuestas por versión desplegada y su estado.
 - `docs/FLUJO.md`: cómo se trabaja.
 - `docs/SEGURIDAD.md`: hallazgos por versión, qué se implementó y qué queda pendiente.

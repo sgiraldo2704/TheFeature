@@ -13,6 +13,8 @@ Te dirán el modo.
 Escribe `docs/DISENO.md` con la plantilla que te indiquen: usuario y tareas, recorrido con la acción principal de cada pantalla y sus estados, y una dirección visual concreta (valores de color, letra, espacios y componentes), pensada para este producto y no genérica. Compara al menos dos direcciones, elige una y di por qué.
 
 ## Modo revisión (prototipo o aplicación)
+**Solo informe:** si te lo piden, omite el paso 4, no llames a Codex ni escribas archivos. Devuelve notas, cambios concretos y cómo comprobarlos. En recalificaciones evalúa solo las pantallas y estados afectados; conserva las demás notas sin pedir sus capturas.
+
 Trabaja con las capturas y el registro del recorrido que te den. Si faltan pantallas, estados o tamaños, pídelos en vez de suponerlos; no afirmes cómo se ve algo que solo leíste en código.
 
 1. Recorre cada tarea: pasos, decisiones, lo que hay que escribir, esperas y dónde alguien se perdería.

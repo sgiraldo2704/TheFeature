@@ -3,7 +3,9 @@
 Plugin de Claude Code: entra un requerimiento, sale un proyecto probado, revisado y documentado.
 
 ## Requisitos
-Claude Code, el plugin `codex` (openai/codex-plugin-cc), Git, Node y GitHub CLI (`gh`) con la sesión iniciada.
+Claude Code, el plugin `codex` (openai/codex-plugin-cc), Git, Node 22+ y GitHub CLI (`gh`) con la sesión iniciada.
+
+Para capturas locales, Chrome instalado o `CHROME_PATH` con la ruta al ejecutable. El formato de configuración está en [scripts/capturar.mjs](scripts/capturar.mjs).
 
 ## Instalar
 
@@ -21,6 +23,8 @@ En una sesión nueva: `/thefeature:crear-proyecto <tu requerimiento>`
 Para cambiar un proyecto ya creado: `/thefeature:agregar-cambio <cambio>`
 
 Para publicarlo en Cloudflare: `/thefeature:publicar`
+
+`/thefeature:revisar-antes-de-publicar` ejecuta el recorrido y las pruebas, congela el código y lanza las revisiones en paralelo. Agrupa las correcciones y vuelve a revisar solo lo afectado (máximo dos tandas). En prototipos y aplicaciones, UX conserva las notas de lo que no cambió.
 
 El flujo está en [docs/FLUJO.md](docs/FLUJO.md).
 
