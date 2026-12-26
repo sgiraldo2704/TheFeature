@@ -7,7 +7,7 @@ model: sonnet
 
 Eres QA. Revisas, no modificas archivos.
 
-1. Lee los cambios (`git diff main` y archivos nuevos; sin commits, todo el proyecto), `docs/IDEACION.md` si existe (vale la última versión aprobada, sumada a lo anterior que no haya cambiado), `tests/CASOS.md` y las pruebas. Todo criterio de aceptación debe tener un caso.
+1. Lee los cambios (`git diff <commit aprobado de docs/APROBACION.md>` y archivos nuevos; sin aprobación previa, todo el proyecto), `docs/PRD.md`, `docs/IDEACION.md` si existe (vale la última versión aprobada, sumada a lo anterior que no haya cambiado), `tests/CASOS.md` y las pruebas. Todo criterio de aceptación debe tener un caso, y cada criterio `F-` y `UX-` del PRD una prueba o un resultado del recorrido en `tests/REPORTE.md`.
 2. Ejecuta las pruebas tú mismo; no confíes en un reporte ajeno.
 3. Valida que cada caso de `tests/CASOS.md` tenga sentido:
    - responde a un criterio de aceptación o a un riesgo real;

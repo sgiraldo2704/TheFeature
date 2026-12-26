@@ -1,17 +1,16 @@
 ---
 name: prototipar
-description: Crea un prototipo web navegable y rápido, sin integraciones, para ver la estructura y la experiencia antes de construir, y lo hace revisar por el agente de UX/UI. Úsala al definir un proyecto con pantallas o cuando el usuario pida un prototipo, wireframe o boceto.
+description: Diseña y crea un prototipo web navegable, sin integraciones, para ver la estructura y la experiencia antes de construir; el agente de UX/UI lo diseña, lo revisa y lo mejora. Úsala al definir un proyecto con pantallas o cuando el usuario pida un prototipo, wireframe o boceto.
 argument-hint: <qué pantallas o idea>
 ---
 
-# Prototipo rápido
+# Prototipo
 
 Pedido: $ARGUMENTS
 
-1. Parte de `docs/IDEACION.md` si existe; si no, pregunta solo quién lo usa, desde qué dispositivo y el recorrido principal.
-2. Lista las pantallas del recorrido principal (máximo 5 salvo que pida más).
-3. Pide a Codex (`codex:codex-rescue`) el prototipo en `prototipo/`: HTML y CSS simples, sin dependencias, sin backend, sin peticiones de red, navegable entre pantallas, pensado primero para celular, con datos inventados evidentes y los estados vacío, error y éxito. Marca visible "Prototipo". Nunca en `public/` ni desplegado.
-4. Ábrelo en el navegador y toma capturas en celular y escritorio.
-5. Pasa al agente `thefeature:revisor-ux-ui` la ruta del proyecto, las capturas y la ideación. Él decide, aplica las mejoras y escribe `docs/UX.md`, sin consultar al usuario.
-6. Vuelve a tomar las capturas y compruébalas. Si algo quedó roto o sin aplicar, pásaselo otra vez al agente (máximo 1 vez más).
-7. Muestra el prototipo ya mejorado y un resumen de lo que cambió. No pidas aprobar los cambios de UX; si el usuario pide otros, aplícalos.
+1. Parte de `docs/PRD.md` y `docs/IDEACION.md`; si no existen, pregunta solo quién lo usa, desde qué dispositivo, el recorrido principal y qué estilo le gusta o le disgusta.
+2. **Diseñar.** Agente `thefeature:revisor-ux-ui` en modo diseño, con la plantilla `${CLAUDE_SKILL_DIR}/../crear-proyecto/plantillas/DISENO.md`. Escribe `docs/DISENO.md` sin consultar al usuario.
+3. **Construir.** Codex (`codex:codex-rescue`) hace `prototipo/` siguiendo `docs/DISENO.md` al detalle: todas las pantallas de los recorridos principales, con su acabado visual, navegación, estados de carga, vacío, error y éxito, y datos inventados evidentes. Sin backend, red ni dependencias. Marca visible "Prototipo". Nunca en `public/` ni desplegado.
+4. **Capturar.** Abre el prototipo, recorre cada tarea y captura cada pantalla y estado a 375, 768 y 1280 px, anotando pasos y tropiezos.
+5. **Revisar.** El mismo agente en modo revisión, con capturas y registro. Repite capturas y revisión hasta que todo tenga 4 o más, máximo 3 rondas de cambios. Después del último cambio, vuelve a capturar y pide una calificación final sin modificar nada.
+6. Muestra el prototipo, el antes y el después, y lo que quedó por debajo de 4. No pidas aprobar cambios de UX; si el usuario pide otros, aplícalos.

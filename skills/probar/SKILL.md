@@ -5,7 +5,7 @@ description: Actualiza el catálogo de casos de uso y las pruebas automatizadas 
 
 # Actualizar pruebas
 
-1. Mira qué cambió: `git diff main` más los archivos nuevos de `git status`. Si el repositorio aún no tiene commits, revisa todo el proyecto.
+1. Mira qué cambió: `git diff <commit aprobado de docs/APROBACION.md>` más los archivos nuevos de `git status`. Si no hay aprobación previa, revisa todo el proyecto.
 2. Actualiza `tests/CASOS.md`: tabla con ID, caso de uso, resultado esperado y archivo de prueba. Cubre el camino feliz, las entradas inválidas, los límites, los permisos y las fallas de dependencias. No borres un caso salvo que la funcionalidad haya desaparecido.
    - Antes de cambiar el caso o su resultado esperado, copia la versión que había a la sección `## Historial` del mismo archivo: ID, fecha del cambio, caso y resultado anteriores, y motivo.
    - Guarda solo las 2 versiones anteriores de cada ID, la más reciente primero; al entrar una tercera, quita la más antigua.
@@ -14,7 +14,7 @@ description: Actualiza el catálogo de casos de uso y las pruebas automatizadas 
 3. Pide a Codex (subagente `codex:codex-rescue`) las pruebas que falten, con el ID del caso en el nombre. Claude no escribe el código.
 4. Si el proyecto no tiene `npm test` (o su equivalente) ni `.github/workflows/pruebas.yml`, pide a Codex que los cree.
 5. Ejecuta las pruebas. No debilites, borres ni marques como pendiente una prueba para que pase: si falla por un error real, repórtalo. Un fallo solo queda como aceptado si el usuario lo dice; anótalo en `tests/CASOS.md` con la fecha.
-6. Escribe `tests/REPORTE.md` a partir de la salida real de la ejecución, reemplazando el anterior (el historial queda en git):
+6. Escribe `tests/REPORTE.md` a partir de la salida real de la ejecución, reemplazando el anterior (el historial queda en git). Conserva la sección de recorridos como usuario, con la fecha y el commit de cada resultado, salvo los que se volvieron a recorrer:
    - Fecha, commit (o "sin commit"), comando ejecutado y veredicto: PASÓ o FALLÓ.
    - Totales: pasan, fallan, pendientes y casos sin prueba.
    - Tabla de cada caso de `tests/CASOS.md`: ID, escenario y resultado.

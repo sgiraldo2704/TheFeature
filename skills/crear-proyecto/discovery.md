@@ -17,7 +17,8 @@ Objetivo: refinar la idea hasta tener una visión de MVP y una visión escalable
 5. **Datos:** qué se guarda, si hay datos personales, quién los ve y cuánto se conservan.
 6. **Escala:** crecimiento esperado en 6 a 12 meses, picos, más ciudades, negocios o equipos.
 7. **Integraciones:** pagos, mensajería, calendario, inicio de sesión.
-8. **Restricciones:** presupuesto, fecha, idioma, requisitos legales.
+8. **Experiencia y estilo:** aplicaciones que le gustan o le disgustan y por qué, cómo quiere sentirse al usarla, qué debe poder hacer con el menor esfuerzo.
+9. **Restricciones:** presupuesto, fecha, idioma, requisitos legales.
 
 ## Cierre
 Antes del plan, resume las dos visiones:
