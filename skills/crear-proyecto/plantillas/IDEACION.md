@@ -21,8 +21,7 @@ El requerimiento tal como lo entregó el usuario, sin reinterpretar.
 **Requerimiento refinado del MVP**
 - Objetivo:
 - Usuarios:
-- Alcance:
-- Fuera de alcance:
+- Alcance (lo que queda fuera va en `docs/PRD.md`):
 - Criterios de aceptación:
 - Arquitectura y dependencias:
 - Supuestos (decididos sin preguntar):

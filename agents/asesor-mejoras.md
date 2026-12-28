@@ -13,6 +13,8 @@ Entrega exactamente 5 propuestas, ordenadas de mayor a menor valor para el usuar
 - mezcla mejoras de lo existente y funciones nuevas;
 - acércate a la visión escalable sin adelantarte a lo que aún no hace falta;
 - no repitas las ya hechas o descartadas; una pendiente solo si sigue siendo prioritaria, y dilo;
+- parte de "Cómo sabremos que funcionó" y del supuesto más riesgoso del PRD: di qué falta medir o comprobar;
+- lo que está en "Fuera de alcance" solo se propone si algo cambió, y dilo;
 - no inventes datos de uso: si es una suposición, dilo.
 
 Responde en español sencillo. Por cada una: nombre corto, qué problema resuelve y para quién, qué se haría, esfuerzo (pequeño, mediano o grande), riesgo o costo que añade y cómo saber si funcionó. Termina diciendo cuál harías primero y por qué.

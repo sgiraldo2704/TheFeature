@@ -17,7 +17,8 @@ const inline = s => escape(s).replace(/`([^`]+)`|\*\*(.+?)\*\*/g,
 function markdown(source, onRow) {
   if (!source?.trim()) return '<p>Todavía no hay contenido para mostrar.</p>'
   const lines = source.split(/\r?\n/).map(s => s.trim())
-  const cells = line => line.replace(/^\||\|$/g, '').split('|').map(s => s.trim())
+  const cells = line => line.replace(/^\||(?<!\\)\|$/g, '')
+    .split(/(?<!\\)\|/).map(s => s.trim().replaceAll('\\|', '|'))
   const row = (line, tag) => '<tr>' + cells(line).map(s => `<${tag}>${inline(s)}</${tag}>`).join('') + '</tr>'
   let html = ''
   for (let i = 0; i < lines.length; i++) {
@@ -53,6 +54,27 @@ function markdown(source, onRow) {
     } else html += '<p>' + inline(line) + '</p>'
   }
   return html
+}
+
+function taskPlan(source) {
+  if (source === null) return { progress: '', section: '' }
+  const normalize = s => s.replace(/\*\*|`/g, '').trim().toLowerCase()
+  let total = 0, done = 0, blocked = 0
+  const content = markdown(source, (header, row) => {
+    const index = header.findIndex(cell => normalize(cell) === 'estado')
+    if (index < 0 || !row.some(Boolean)) return
+    const state = normalize(row[index] ?? '')
+    const options = state.split('/').map(s => s.trim())
+    if (options.length > 1 && options.every(s => ['pendiente', 'en curso', 'hecha', 'bloqueada'].includes(s))) return
+    total++
+    if (state === 'hecha') done++
+    if (state === 'bloqueada') blocked++
+  })
+  const warning = blocked ? ` · ${blocked} bloqueada${blocked === 1 ? '' : 's'}` : ''
+  return {
+    progress: total ? `<div>${done} de ${total} tareas${warning}</div>` : '',
+    section: `<section><h2>Plan</h2>${content}</section>`
+  }
 }
 
 function securityReview(source) {
@@ -131,7 +153,7 @@ async function project(folder) {
   const tests = report?.trim() ? markdown(report) : '<p>Casos previstos · sin reporte de ejecución</p>' + markdown(cases)
   return { name: escape(field('nombre') || folder), description: escape(field('descripcion')),
     verdict, steps, links, tests, security: securityReview(await read('docs/SEGURIDAD.md')),
-    idea: markdown(idea?.trim() ? idea : plan) }
+    tasks: taskPlan(await read('docs/PLAN.md')), idea: markdown(idea?.trim() ? idea : plan) }
 }
 
 const projects = []
@@ -142,19 +164,21 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
 }
 projects.sort((a,b) => a.name.localeCompare(b.name, 'es'))
 
-const cards = projects.map(({name, steps, verdict}, i) => {
+const cards = projects.map(({name, steps, verdict, tasks}, i) => {
   const count = steps.filter(([,done]) => done).length
   const tone = verdict === 'PASÓ' ? 'good' : verdict === 'FALLÓ' ? 'bad' : ''
   return `<a class="card" href="#p${i}"><span class="arrow">↗</span><h2>${name}</h2>
     ${count} de 5 pasos <progress aria-label="Avance" max="5" value="${count}"></progress>
+    ${tasks.progress}
     Pruebas · <b class="${tone}">${verdict}</b></a>`
 }).join('')
-const details = projects.map(({name, description, steps, links, tests, security, idea}, i) => `
+const details = projects.map(({name, description, steps, links, tests, security, tasks, idea}, i) => `
   <article id="p${i}" hidden>
     <a href="#inicio">← Todos los proyectos</a>
     <h1>${name}</h1><p>${description}</p>
     <section><h2>Avance</h2>${steps.map(([label, done]) =>
       `<div class="step">${label}<b class="${done ? 'good' : ''}">${done ? '✓ Listo' : 'Pendiente'}</b></div>`).join('')}</section>
+    ${tasks.section}
     <section><h2>Ideación</h2>${idea}</section>
     <section><h2>Pruebas</h2>${tests}</section>
     <section><h2>Seguridad y escalabilidad</h2>${security}</section>

@@ -22,5 +22,5 @@ Objetivo: refinar la idea hasta tener una visión de MVP y una visión escalable
 
 ## Cierre
 Antes del plan, resume las dos visiones:
-- **MVP:** lo mínimo que se construye ahora y sus criterios de aceptación.
+- **MVP:** lo mínimo que se construye ahora, sus criterios de aceptación, qué queda fuera y el supuesto que, si es falso, lo haría inútil.
 - **Escalable:** hacia dónde puede crecer, qué decisiones de hoy lo permiten y qué señal indicaría que toca dar el paso. No se construye ahora.

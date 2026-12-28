@@ -6,7 +6,7 @@ Esta carpeta es para **mejorar TheFeature**. Las aplicaciones se crean en su pro
 
 ## Dónde está cada cosa
 - `skills/`: los pasos del ciclo. `agents/`: los especialistas. `skills/crear-proyecto/plantillas/`: lo que recibe cada proyecto.
-- `scripts/`: capturas, medidas e identidad visual. `panel/`: vista de los proyectos.
+- `scripts/`: capturas, medidas e identidad visual. `panel/`: vista de los proyectos. `evals/`: casos que prueban las skills.
 - `docs/FLUJO.md`: el ciclo completo. Léelo antes de cambiar una skill o un agente.
 
 ## Reparto de trabajo
@@ -18,7 +18,7 @@ Esta carpeta es para **mejorar TheFeature**. Las aplicaciones se crean en su pro
 - Instrucciones cortas: cada línea se paga en tokens en todos los proyectos. Si se agrega una regla, mira si otra sobra.
 - Las decisiones de alcance, gasto y publicación son del usuario; las de diseño las toma el agente de UX.
 - Ideas de otras skills: se escriben con palabras propias y se respeta su licencia.
-- Comprueba con `node --test` y prueba lo cambiado con un caso real en una carpeta temporal, no en las aplicaciones del usuario.
+- Comprueba con `node --test`; si tocaste una skill o un agente, también con los casos de `evals/` (comando en `README.md`), y prueba lo cambiado con un caso real en una carpeta temporal, no en las aplicaciones del usuario.
 - Antes de dar algo por terminado, ejecuta la revisión de Codex.
 - Sube la versión en `.claude-plugin/plugin.json`. Las sesiones ya abiertas siguen con la versión anterior: hay que abrir una nueva.
 

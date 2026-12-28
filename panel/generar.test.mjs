@@ -20,6 +20,56 @@ async function generate(t, files) {
   return readFile(output, 'utf8')
 }
 
+test('cuenta tareas por Estado sin alterar los pasos ni la aprobación', async t => {
+  const html = await generate(t, {
+    'uno/thefeature.json': '{}',
+    'uno/docs/PLAN.md': [
+      '**Estado:** aprobado 2026-12-10',
+      '| ID | ** eStAdO ** | Tarea | Criterios | Evidencia |',
+      '| --- | --- | --- | --- | --- |',
+      '| A | ` HECHA ` | alta | | |',
+      '| B | **Bloqueada** | baja | | |',
+      '| C | | hecha | | |',
+      '| D | N/A | | | |',
+      '| E | en curso | | | |',
+      '| F | pendiente / hecha | | | |'
+    ].join('\r\n')
+  })
+  const card = html.match(/<a class="card"[^]*?<\/a>/)[0]
+  assert.match(card, /1 de 5 tareas.*1 bloqueada/)
+  assert.match(card, /0 de 5 pasos/)
+})
+
+test('la barra vertical escapada se muestra como texto sin desplazar Estado', async t => {
+  const html = await generate(t, {
+    'uno/thefeature.json': '{}',
+    'uno/docs/PLAN.md': '| Tarea | Estado |\n| --- | --- |\n| A \\| B | hecha |'
+  })
+  assert.equal(html.match(/\d+ de \d+ tareas/)?.[0], '1 de 1 tareas')
+  assert.match(html, /<tr><td>A \| B<\/td><td>hecha<\/td><\/tr>/)
+})
+
+test('muestra el plan escapado antes de Ideación y omite el aviso sin bloqueos', async t => {
+  const html = await generate(t, {
+    'uno/docs/REQUERIMIENTO.md': 'Estado: aprobado 2026-12-10',
+    'uno/docs/PLAN.md': '<img>\n| Tarea | `Estado` |\n| --- | --- |\n| <svg> | hecha |'
+  })
+  assert.match(html, /<h2>Plan<\/h2>[^]*&lt;img&gt;[^]*<table>[^]*&lt;svg&gt;[^]*<h2>Ideación<\/h2>/)
+  assert.doesNotMatch(html, /<img|<svg|bloqueada/)
+  assert.match(html, /1 de 1 tareas/)
+  assert.match(html, /2 de 5 pasos/)
+})
+
+test('sin plan omite la sección y con solo la plantilla omite el contador', async t => {
+  const html = await generate(t, {
+    'a/thefeature.json': '{}', 'b/thefeature.json': '{}',
+    'b/docs/PLAN.md': '| ID | Estado |\n| --- | --- |\n| T-01 | pendiente / en curso / hecha / bloqueada |'
+  })
+  assert.doesNotMatch(html, /\d+ de \d+ tareas/)
+  assert.equal(html.match(/<h2>Plan<\/h2>/g)?.length, 1)
+  assert.match(html, /<h1>b<\/h1>[^]*<h2>Plan<\/h2>/)
+})
+
 test('resume cada hallazgo según su versión más reciente y conserva el historial', async t => {
   const header = '| ID | Criticidad | Hallazgo y riesgo | Estado |\n| --- | --- | --- | --- |'
   const html = await generate(t, {

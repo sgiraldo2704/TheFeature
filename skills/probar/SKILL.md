@@ -11,9 +11,9 @@ description: Actualiza el catálogo de casos de uso y las pruebas automatizadas 
    - Guarda solo las 2 versiones anteriores de cada ID, la más reciente primero; al entrar una tercera, quita la más antigua.
    - Si la funcionalidad desaparece, quita el caso de la tabla y déjalo en el historial marcado como eliminado.
    - Los casos nuevos y los cambios de redacción que no alteran el comportamiento no generan historial.
-3. Pide a Codex (subagente `codex:codex-rescue`) las pruebas que falten, con el ID del caso en el nombre. Claude no escribe el código.
+3. Pide a Codex (subagente `codex:codex-rescue`) las pruebas que falten (las de cada tarea ya se escribieron al construirla), con el ID del caso en el nombre. Claude no escribe el código.
 4. Si el proyecto no tiene `npm test` (o su equivalente) ni `.github/workflows/pruebas.yml`, pide a Codex que los cree.
-5. Ejecuta las pruebas. No debilites, borres ni marques como pendiente una prueba para que pase: si falla por un error real, repórtalo. Un fallo solo queda como aceptado si el usuario lo dice; anótalo en `tests/CASOS.md` con la fecha.
+5. Ejecuta las pruebas. No debilites, borres ni marques como pendiente una prueba para que pase: si falla por un error real, demuestra la causa con `${CLAUDE_SKILL_DIR}/CAUSA.md` y repórtala. Un fallo solo queda como aceptado si el usuario lo dice; anótalo en `tests/CASOS.md` con la fecha.
 6. Escribe `tests/REPORTE.md` a partir de la salida real de la ejecución, reemplazando el anterior (el historial queda en git). Conserva la sección de recorridos como usuario, con la fecha y el commit de cada resultado, salvo los que se volvieron a recorrer:
    - Fecha, commit (o "sin commit"), comando ejecutado y veredicto: PASÓ o FALLÓ.
    - Totales: pasan, fallan, pendientes y casos sin prueba.

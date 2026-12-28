@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lista de compras</title>
+  <link rel="stylesheet" href="./estilos.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main>
+    <h1>Lista de compras</h1>
+    <form>
+      <label for="producto">Producto</label>
+      <input id="producto" required pattern=".*\S.*" title="Escribe un producto">
+      <button>Agregar</button>
+    </form>
+    <ul aria-live="polite"></ul>
+  </main>
+</body>
+</html>
