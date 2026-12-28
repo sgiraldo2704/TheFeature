@@ -1,4 +1,5 @@
 // Node 22+. node capturar.mjs config.json [--solo inicio,vacio]
+// Junto a cada PNG se guarda un JSON de diseño. Los hallazgos son informativos.
 // {"base":"http://localhost:3000","salida":"capturas","pantallas":[
 //   {"nombre":"inicio","ruta":"/","pasos":["document.querySelector('button').click()"],"esperar":"main"}],
 //   "anchos":[375,768,1280],"capturaMs":30000,"totalMs":300000}
@@ -12,6 +13,7 @@ import { tmpdir } from 'node:os'
 import { delimiter, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { setTimeout as pausa } from 'node:timers/promises'
+import { medir } from './medir.mjs'
 
 export function chrome() {
   if (process.env.CHROME_PATH) return process.env.CHROME_PATH
@@ -270,13 +272,19 @@ async function capturar(webSocketDebuggerUrl, url, pantalla, width, archivo, sig
       }
       await pausa(Math.min(40, limite - ahora), null, { signal })
     }
+    let informe
+    try {
+      informe = JSON.parse(await evaluar(`(${medir})()`))
+    } catch {
+      signal.throwIfAborted()
+    }
     const dx = await evaluar('document.documentElement.scrollWidth - document.documentElement.clientWidth')
     const { cssContentSize: clip, cssVisualViewport: { scale } } = await enviar('Page.getLayoutMetrics')
     // Al convertir a píxeles CSS Chrome puede redondear hacia arriba una fracción de píxel.
     const exceso = Math.round(dx * scale) ? dx : 0
     const { data } = await enviar('Page.captureScreenshot', { captureBeyondViewport: true, clip: { ...clip, scale } })
     writeFileSync(archivo, Buffer.from(data, 'base64'))
-    return { exceso, bloqueados: [...bloqueados], fallos: [...fallos] }
+    return { exceso, bloqueados: [...bloqueados], fallos: [...fallos], informe }
   } finally {
     if (browserContextId && ws.readyState === WebSocket.OPEN)
       ws.send(JSON.stringify({ id: ++secuencia, method: 'Target.disposeBrowserContext', params: { browserContextId } }))
@@ -286,7 +294,7 @@ async function capturar(webSocketDebuggerUrl, url, pantalla, width, archivo, sig
 
 export async function ejecutar({ base, salida, pantallas, anchos, capturaMs, totalMs }, opcionesChrome = []) {
   for (const { nombre } of pantallas) for (const ancho of anchos)
-    rmSync(join(salida, nombre + '-' + ancho + '.png'), { force: true })
+    for (const ext of ['.png', '.json']) rmSync(join(salida, nombre + '-' + ancho + ext), { force: true })
   const bin = chrome()
   if (!bin) throw Error('No se encontró Chrome. Define CHROME_PATH')
   mkdirSync(salida, { recursive: true })
@@ -314,8 +322,19 @@ export async function ejecutar({ base, salida, pantallas, anchos, capturaMs, tot
       const limite = ahora + presupuesto - Math.min(1000, presupuesto / 4)
       try {
         signal.throwIfAborted()
-        const { exceso: dx, bloqueados, fallos } = await capturar(webSocketDebuggerUrl, new URL(pantalla.ruta, base).href, pantalla, ancho,
+        const { exceso: dx, bloqueados, fallos, informe } = await capturar(webSocketDebuggerUrl, new URL(pantalla.ruta, base).href, pantalla, ancho,
           join(salida, nombre + '.png'), signal, limite)
+        try {
+          const t = informe.totales
+          writeFileSync(join(salida, nombre + '.json'), JSON.stringify(informe, null, 2))
+          if (Object.values(t).some(Boolean)) {
+            const linea = Object.entries(t).map(([k, n]) =>
+              k.replace(/[A-Z]/g, c => ' ' + c.toLowerCase()).replace('pequeno', 'pequeño') + ' ' + n)
+            console.log(nombre + ': ' + linea.join(', ') + ' (' + nombre + '.json)')
+          }
+        } catch {
+          console.error(nombre + ': medición no disponible')
+        }
         if (bloqueados.length || fallos.length) {
           incompletas++
           const resumen = lista => lista.slice(0, 5).join(', ') + (lista.length > 5 ? ' y ' + (lista.length - 5) + ' más' : '')
