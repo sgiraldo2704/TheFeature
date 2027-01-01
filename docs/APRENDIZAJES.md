@@ -22,6 +22,9 @@ Agentes Sonnet en casos pequeños, 2 o 3 intentos por versión: sirve para ver d
 - **F2:** las dos versiones hallaron siempre el fallo que la simulación ocultaba. Con una llamada de pago, la anterior pidió permiso para comprobarla 1 de 2 veces; la nueva, 2 de 2. Falta un servicio cuyo código no se pueda leer.
 - **F3:** 3 encargos por versión conservaron todo lo aprobado, sin diferencia. No se midió lo que hace Codex con ellos.
 - **F4:** la anterior casi siempre lo proponía como ahorro; ahora es requisito.
+- **Revisión en el PC (2027-01-01):** Codex halló 2 P1 de permisos (gastar cupo dentro de `npm test` y alterar datos reales con una llamada gratuita); corregidos en dos tandas. Con una llamada gratuita que borra notas, `probar` pidió permiso sin llamar 2 de 2 veces; QA detectó el fallo y la prueba omitida 1 de 1. No se comparó con la versión anterior.
+- **Agente `juez`:** probado con 3 casos ya resueltos: descartó F1 con cifra y F3, y recortó F5 por la ruta `/tmp` en Windows. Muestra pequeña.
+- **Modelo del juez (2027-01-01):** 2 intentos por configuración, a ciegas, sobre la 0.21.0 sin corregir, con 6 fallos que Codex ya había señalado. Opus medio: 2 a 4, unos 0,47 USD por veredicto. Opus xhigh: 5 y 5, unos 0,76. Sonnet high: 5 y 5, unos 0,36, pero pidió más pruebas donde bastaba recortar. Fable: no corrió, exige créditos de uso. Se eligió Opus xhigh. Cinco de los 6 juicios hallaron además que el plan ya no exigía los topes de gasto; corregido.
 - **Lección:** probar la versión anterior con el mismo caso antes de agregar una regla.
 
 ### F5. Salidas largas a un archivo
@@ -34,10 +37,7 @@ Agentes Sonnet en casos pequeños, 2 o 3 intentos por versión: sirve para ver d
 - **Riesgo:** recortar de más y ocultar un fallo. Conservar siempre el código de salida y abrir el archivo si no es 0.
 - **Prueba (menos de 1 hora, gasta cupo):** en una carpeta temporal con una prueba que falla, correr `probar` antes y después; comparar tokens de entrada y comprobar que `tests/REPORTE.md` señala el mismo fallo.
 
-### F6. La prueba de medidas falla en la nube (necesita código: Codex en el PC)
-- **Problema:** en `scripts/medir.test.mjs`, «mide en Chrome sin alterar el resultado de las fotos» falla en Linux con el Chromium de la nube (Node 22): `toque` incluye de más `#campo` e `input:nth-child(15)`. En el resto de `node --test`, 47 pasan.
-- **Comprobado:** en ese Chromium un campo de texto sin estilos mide 21 px de alto, menos que los 24 px que exige la medida. No se comprobó en el PC ni que esa sea la única causa.
-- **Prueba que falla hoy:** la misma, en la nube.
-- **Solución propuesta:** dar en la página de ejemplo de la prueba un alto o separación fijos a esos dos campos, sin tocar `medir()` ni la lista esperada, para que el resultado no dependa de las fuentes del equipo.
+### F6. La prueba de medidas fallaba en la nube (resuelto)
+En el Chromium de la nube un campo sin estilos mide 21 px, menos que los 24 que exige la medida. Se fijó la altura en la página de ejemplo de `scripts/medir.test.mjs` (commit `c67d119`), sin tocar `medir()`.
 
 Revisados el 2027-01-01 sin anotarlos: `mocasus/paleo` (su medición solo cuenta las respuestas, con 6 tareas y una ejecución) y `Nanako0129/sepia` (guía de estilo muy extensa).

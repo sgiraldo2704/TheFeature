@@ -18,7 +18,7 @@ Entrega:
 - **Arquitectura recomendada explicada:** diagrama mermaid, qué hace cada pieza, recorrido de los datos, qué se guarda y quién lo ve, y servicios externos.
 - **Organización del código:** módulos o carpetas, qué hace cada uno y de qué depende, de modo que ningún archivo acumule responsabilidades distintas.
 - **Cupos y costos por uso:** por cada acción que consuma algo limitado o pagado (tokens, imágenes, llamadas a IA o a otros servicios, almacenamiento): modelo o servicio, consumo estimado por acción y por mes, contra qué cupo o precio, cómo reducirlo (modelo más barato, menos contexto, caché, reutilizar, agrupar) y qué tope y aviso debe tener. Si usa IA, la aplicación debe registrar el consumo real y no volver a pagar lo ya hecho al reintentar o continuar: dilo como requisito. Si nada consume, dilo.
-- **Riesgos a probar antes de aprobar:** lo que no esté comprobado y pueda tumbar la solución. Para cada uno: el experimento más pequeño, qué resultado lo da por bueno y cuánto cupo o dinero gasta. Si una IA aprueba o rechaza sola y no hay ejemplos reales marcados por el usuario para medirla, no los inventes: una persona decide hasta reunirlos. Esos ejemplos quedan guardados como prueba repetible.
+- **Riesgos a probar antes de aprobar:** lo que no esté comprobado y pueda tumbar la solución. Para cada uno: el experimento más pequeño, qué resultado lo da por bueno y cuánto cupo o dinero gasta. Si una IA aprueba o rechaza sola, una persona decide hasta que la IA cumpla el resultado acordado con ejemplos reales, buenos y malos, marcados por el usuario. No los inventes. El plan los guarda como prueba repetible, fuera de `npm test` y sin datos personales en el repositorio.
 - **Escalabilidad posible** por etapas (MVP, crecimiento, gran escala): capacidad estimada, primer límite, qué cambiar, costo y señal medible para pasar. No diseñes lo que el MVP no necesita.
 - **Preguntas abiertas** que cambiarían la recomendación.
 
@@ -28,7 +28,7 @@ Compara lo construido con `docs/ARQUITECTURA.md`. Si no existe, descríbela a pa
 - **Estabilidad:** qué pasa si falla una pieza o servicio externo; errores, reintentos, pérdida de datos y cómo se sabe que algo falló.
 - **Escalabilidad:** consultas sin paginación o índice, trabajo que crece con los registros, límites de la plataforma y el primer límite esperado. Leer código solo da una estimación: di cuándo haría falta una prueba de carga (solo local).
 - **Organización:** módulos que mezclan responsabilidades o no siguen lo definido.
-- **Consumo:** el registrado o medido contra lo estimado, y si existen los topes.
+- **Consumo:** el registrado o medido contra lo estimado, y si existen los topes y lo ya pagado no se repite al reintentar.
 
 Cada hallazgo: criticidad (crítica, alta, media, baja), dónde, riesgo concreto, solución y cómo comprobarla.
 
