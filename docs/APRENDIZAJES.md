@@ -11,3 +11,18 @@ Una entrada por aprendizaje, máximo 40 activas; al llegar al tope, unir o archi
 | F2 | 2 | Las pruebas simuladas no bastan para programas externos: hace falta una ejecución real corta | Un formato de salida mal pedido pasó las pruebas y fallaba siempre en la realidad | hallazgo |
 | F3 | 2 | Una instrucción ambigua en una corrección puede quitar algo aprobado; conviene citar el criterio que debe conservarse | Una tanda de corrección eliminó un aviso requerido y los revisores lo detectaron | hallazgo |
 | F4 | 1 | Dividir el trabajo de IA en lotes guardados evita pagarlo otra vez al continuar | Proyecto real, con prueba automática | hallazgo |
+| F5 | 1 | Las salidas largas de pruebas y comandos deberían ir a un archivo, y a la conversación solo entrar los totales y los fallos | Repositorio `jueyi6/empstack`; detalle abajo | hallazgo |
+
+## Detalle
+
+### F5. Salidas largas a un archivo
+- **Idea:** una salida larga que se queda en la conversación se vuelve a pagar en cada paso siguiente. `empstack` guarda la salida completa aparte y deja una nota corta. Aquí bastaría una instrucción, sin instalar nada.
+- **Dónde:** `skills/probar/SKILL.md` (paso 5) y `agents/qa-revisor.md` (paso 2): salida completa a un archivo; leer totales y, si algo falla, solo ese bloque.
+- **Fuente:** https://github.com/jueyi6/empstack (`plugin/hooks/lib/tool-output-fold.mjs`, leído, no ejecutado). Licencia MIT. Activo esta semana.
+- **Dice la fuente, sin comprobar:** su mecanismo automático bajó el costo entre 37 % y 76 % en tres tareas con salidas largas. No vale para una simple instrucción.
+- **Medido aquí (2027-01-01, Node 22, en la nube):** `node --test` en este repositorio imprime 11.052 caracteres; las últimas 9 líneas (totales), 109; con `--test-reporter=dot`, 1.556.
+- **Coste:** unas 40 palabras de instrucciones.
+- **Riesgo:** recortar de más y ocultar un fallo. Conservar siempre el código de salida y abrir el archivo si no es 0.
+- **Prueba (menos de 1 hora, gasta cupo):** en una carpeta temporal con una prueba que falla, correr `probar` antes y después; comparar tokens de entrada y comprobar que `tests/REPORTE.md` señala el mismo fallo.
+
+Revisados el 2027-01-01 sin anotarlos: `mocasus/paleo` (su medición solo cuenta las respuestas, con 6 tareas y una ejecución) y `Nanako0129/sepia` (guía de estilo muy extensa).
