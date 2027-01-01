@@ -55,6 +55,7 @@ test('mide en Chrome sin alterar el resultado de las fotos', { skip: !chrome() }
     <meta name="viewport" content="width=device-width"><style>
     body{background:white;font:16px Arial} .gris{color:#777}
     button{height:16px;width:16px;border:0;padding:0}
+    input:not([type]){height:28px}
     input::placeholder{color:#aaa} img{width:30px;height:30px;display:block}
     .corte{overflow:hidden;white-space:nowrap;width:30px}
     .fila{display:flex;align-items:center;margin:48px 0}
