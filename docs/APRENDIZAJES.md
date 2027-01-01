@@ -11,7 +11,8 @@ Una entrada por aprendizaje, máximo 40 activas; al llegar al tope, unir o archi
 | F2 | 2 | Las pruebas simuladas no bastan para programas externos: hace falta una ejecución real corta | Un formato de salida mal pedido pasó las pruebas y fallaba siempre en la realidad | hallazgo |
 | F3 | 2 | Una instrucción ambigua en una corrección puede quitar algo aprobado; conviene citar el criterio que debe conservarse | Una tanda de corrección eliminó un aviso requerido y los revisores lo detectaron | hallazgo |
 | F4 | 1 | Dividir el trabajo de IA en lotes guardados evita pagarlo otra vez al continuar | Proyecto real, con prueba automática | hallazgo |
-| F5 | 1 | Las salidas largas de pruebas y comandos deberían ir a un archivo, y a la conversación solo entrar los totales y los fallos | Repositorio `jueyi6/empstack`; detalle abajo | hallazgo |
+| F5 | 1 | Las salidas largas de pruebas y comandos deberían ir a un archivo, y a la conversación solo entrar los totales y los fallos | Repositorio `jueyi6/empstack`; detalle abajo | aplicado (PR #2, falta fusionar) |
+| F6 | 2 | Una prueba de medidas depende del equipo donde corre y falla en la nube | Comprobado el 2027-01-01 en `main`; detalle abajo | hallazgo |
 
 ## Detalle
 
@@ -24,5 +25,11 @@ Una entrada por aprendizaje, máximo 40 activas; al llegar al tope, unir o archi
 - **Coste:** unas 40 palabras de instrucciones.
 - **Riesgo:** recortar de más y ocultar un fallo. Conservar siempre el código de salida y abrir el archivo si no es 0.
 - **Prueba (menos de 1 hora, gasta cupo):** en una carpeta temporal con una prueba que falla, correr `probar` antes y después; comparar tokens de entrada y comprobar que `tests/REPORTE.md` señala el mismo fallo.
+
+### F6. La prueba de medidas falla en la nube (necesita código: Codex en el PC)
+- **Problema:** en `scripts/medir.test.mjs`, «mide en Chrome sin alterar el resultado de las fotos» falla en Linux con el Chromium de la nube (Node 22): `toque` incluye de más `#campo` e `input:nth-child(15)`. En el resto de `node --test`, 47 pasan.
+- **Comprobado:** en ese Chromium un campo de texto sin estilos mide 21 px de alto, menos que los 24 px que exige la medida. No se comprobó en el PC ni que esa sea la única causa.
+- **Prueba que falla hoy:** la misma, en la nube.
+- **Solución propuesta:** dar en la página de ejemplo de la prueba un alto o separación fijos a esos dos campos, sin tocar `medir()` ni la lista esperada, para que el resultado no dependa de las fuentes del equipo.
 
 Revisados el 2027-01-01 sin anotarlos: `mocasus/paleo` (su medición solo cuenta las respuestas, con 6 tareas y una ejecución) y `Nanako0129/sepia` (guía de estilo muy extensa).
