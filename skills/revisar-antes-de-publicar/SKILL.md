@@ -11,7 +11,7 @@ Claude orquesta y verifica; Codex escribe el código.
 
 **Sin PRD:** si falta `docs/PRD.md`, antes de revisar pide al agente `thefeature:analista-de-negocio` que lo reconstruya a partir del código y la ideación, escríbelo marcado como reconstruido con la plantilla `${CLAUDE_SKILL_DIR}/../crear-proyecto/plantillas/PRD.md` y pide al usuario que confirme los criterios.
 
-**Aplica a las dos vías:** todo recorrido o prueba de la aplicación es en local, con datos de prueba y sin llamadas pagadas ni que gasten cupo (usa el modo o proveedor de prueba; si no hay, pregunta).
+**Aplica a las dos vías:** todo recorrido o prueba de la aplicación es en local, con datos de prueba y sin llamadas pagadas ni que gasten cupo (usa el modo o proveedor de prueba; si no hay, pregunta). Única excepción: la llamada real de `probar`, que pide permiso si gasta.
 
 **Vía corta**, solo si `docs/APROBACION.md` ya registra una `Última revisión completa` (la define `thefeature:agregar-cambio`): pasos 1 a 3 (solo criterios afectados, pruebas, Codex y QA), 6 y 7 (la aprobación dice "vía corta"). En `tests/REPORTE.md` conserva los resultados de recorrido anteriores de los criterios no afectados, con su fecha y commit, y vuelve a recorrer en el navegador los que el arreglo toque. Si al revisar resulta que tocó algo de lo que la excluye, haz la revisión completa.
 

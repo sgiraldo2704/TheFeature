@@ -7,14 +7,22 @@ Una entrada por aprendizaje, máximo 40 activas; al llegar al tope, unir o archi
 
 | ID | Prioridad | Aprendizaje | Evidencia o fuente | Estado |
 | --- | --- | --- | --- | --- |
-| F1 | 2 | Un agente que aprueba o rechaza debe calibrarse con ejemplos etiquetados, buenos y malos, antes de usarse | En un proyecto real rechazó las 11 tomas buenas de una ejecución; tras calibrarlo con 27 ejemplos aprobó las 17 buenas y detectó 9 de 10 malas | hallazgo |
-| F2 | 2 | Las pruebas simuladas no bastan para programas externos: hace falta una ejecución real corta | Un formato de salida mal pedido pasó las pruebas y fallaba siempre en la realidad | hallazgo |
-| F3 | 2 | Una instrucción ambigua en una corrección puede quitar algo aprobado; conviene citar el criterio que debe conservarse | Una tanda de corrección eliminó un aviso requerido y los revisores lo detectaron | hallazgo |
-| F4 | 1 | Dividir el trabajo de IA en lotes guardados evita pagarlo otra vez al continuar | Proyecto real, con prueba automática | hallazgo |
+| F1 | 2 | Un agente que aprueba o rechaza debe calibrarse con ejemplos etiquetados, buenos y malos, antes de usarse | En un proyecto real rechazó las 11 tomas buenas de una ejecución; tras calibrarlo con 27 ejemplos aprobó las 17 buenas y detectó 9 de 10 malas | aplicado en 0.21.0, recortado; detalle abajo |
+| F2 | 2 | Las pruebas simuladas no bastan para programas externos: hace falta una ejecución real corta | Un formato de salida mal pedido pasó las pruebas y fallaba siempre en la realidad | aplicado en 0.21.0, recortado; falta probarlo con un servicio opaco |
+| F3 | 2 | Una instrucción ambigua en una corrección puede quitar algo aprobado; conviene citar el criterio que debe conservarse | Una tanda de corrección eliminó un aviso requerido y los revisores lo detectaron | descartado: las instrucciones actuales ya lo hacen; reabrir si se repite |
+| F4 | 1 | Dividir el trabajo de IA en lotes guardados evita pagarlo otra vez al continuar | Proyecto real, con prueba automática | aplicado en 0.21.0, recortado; detalle abajo |
 | F5 | 1 | Las salidas largas de pruebas y comandos deberían ir a un archivo, y a la conversación solo entrar los totales y los fallos | Repositorio `jueyi6/empstack`; detalle abajo | aplicado (PR #2) |
-| F6 | 2 | Una prueba de medidas depende del equipo donde corre y falla en la nube | Comprobado el 2027-01-01 en `main`; detalle abajo | aplicado: altura fija en la prueba; falta verla pasar en la nube |
+| F6 | 2 | Una prueba de medidas depende del equipo donde corre y falla en la nube | Comprobado el 2027-01-01 en `main`; detalle abajo | aplicado: altura fija en la prueba; pasa en la nube (48 de 48) |
 
 ## Detalle
+
+### F1 a F4. Comparación de la versión anterior y la nueva (2027-01-01)
+Agentes Sonnet en casos pequeños, 2 o 3 intentos por versión: sirve para ver daños, no para demostrar mejoras. Un agente independiente juzgó los textos en dos rondas.
+- **F1:** la versión anterior ya pedía 100 a 200 ejemplos marcados. Exigir «unos 20» bajó la muestra, así que se quitó la cifra. Queda lo que sí faltaba: no inventarlos, que decida una persona mientras tanto y guardarlos como prueba.
+- **F2:** las dos versiones hallaron siempre el fallo que la simulación ocultaba. Con una llamada de pago, la anterior pidió permiso para comprobarla 1 de 2 veces; la nueva, 2 de 2. Falta un servicio cuyo código no se pueda leer.
+- **F3:** 3 encargos por versión conservaron todo lo aprobado, sin diferencia. No se midió lo que hace Codex con ellos.
+- **F4:** la anterior casi siempre lo proponía como ahorro; ahora es requisito.
+- **Lección:** probar la versión anterior con el mismo caso antes de agregar una regla.
 
 ### F5. Salidas largas a un archivo
 - **Idea:** una salida larga que se queda en la conversación se vuelve a pagar en cada paso siguiente. `empstack` guarda la salida completa aparte y deja una nota corta. Aquí bastaría una instrucción, sin instalar nada.

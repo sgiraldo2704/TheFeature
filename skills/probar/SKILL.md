@@ -14,11 +14,12 @@ description: Actualiza el catálogo de casos de uso y las pruebas automatizadas 
 3. Pide a Codex (subagente `codex:codex-rescue`) las pruebas que falten (las de cada tarea ya se escribieron al construirla), con el ID del caso en el nombre. Claude no escribe el código.
 4. Si el proyecto no tiene `npm test` (o su equivalente) ni `.github/workflows/pruebas.yml`, pide a Codex que los cree.
 5. Ejecuta las pruebas con la salida a un archivo fuera del proyecto, no a la conversación (`f=$(mktemp); npm test >"$f" 2>&1; echo "salida $? $f"`). Lee de él los totales y busca los ID de los casos sin abrirlo entero; un ID que no aparezca no se da por pasado (repite con un reporte que muestre los nombres). Si la salida no es 0, lee el bloque de cada fallo, y más solo si no basta. No debilites, borres ni marques como pendiente una prueba para que pase: si falla por un error real, demuestra la causa con `${CLAUDE_SKILL_DIR}/CAUSA.md` y repórtala. Un fallo solo queda como aceptado si el usuario lo dice; anótalo en `tests/CASOS.md` con la fecha.
-6. Escribe `tests/REPORTE.md` a partir de la salida real de la ejecución, reemplazando el anterior (el historial queda en git). Conserva la sección de recorridos como usuario, con la fecha y el commit de cada resultado, salvo los que se volvieron a recorrer:
+6. Una llamada externa solo simulada no está comprobada: hazla una vez de verdad, a través del código y sin efectos en terceros; si gasta, di cuánto y espera el sí. Conserva en el reporte su resultado, versión y fecha, o que falta; repítela solo si cambia.
+7. Escribe `tests/REPORTE.md` a partir de la salida real de la ejecución, reemplazando el anterior (el historial queda en git). Conserva la sección de recorridos como usuario, con la fecha y el commit de cada resultado, salvo los que se volvieron a recorrer:
    - Fecha, commit (o "sin commit"), comando ejecutado y veredicto: PASÓ o FALLÓ.
    - Totales: pasan, fallan, pendientes y casos sin prueba.
    - Tabla de cada caso de `tests/CASOS.md`: ID, escenario y resultado.
    - Por cada fallo: qué se esperaba, qué ocurrió y archivo y línea.
    - Qué no se probó (por ejemplo, la interfaz en un navegador).
    Si las pruebas no se pudieron ejecutar, el veredicto es NO EJECUTADO, con el motivo.
-7. Entrega un resumen corto: veredicto, fallos y casos nuevos o cambiados (con el antes y el después de cada cambio).
+8. Entrega un resumen corto: veredicto, fallos y casos nuevos o cambiados (con el antes y el después de cada cambio).
