@@ -12,7 +12,7 @@ Una entrada por aprendizaje, máximo 40 activas; al llegar al tope, unir o archi
 | F3 | 2 | Una instrucción ambigua en una corrección puede quitar algo aprobado; conviene citar el criterio que debe conservarse | Una tanda de corrección eliminó un aviso requerido y los revisores lo detectaron | hallazgo |
 | F4 | 1 | Dividir el trabajo de IA en lotes guardados evita pagarlo otra vez al continuar | Proyecto real, con prueba automática | hallazgo |
 | F5 | 1 | Las salidas largas de pruebas y comandos deberían ir a un archivo, y a la conversación solo entrar los totales y los fallos | Repositorio `jueyi6/empstack`; detalle abajo | aplicado (PR #2) |
-| F6 | 2 | Una prueba de medidas depende del equipo donde corre y falla en la nube | Comprobado el 2027-01-01 en `main`; detalle abajo | hallazgo |
+| F6 | 2 | Una prueba de medidas depende del equipo donde corre y falla en la nube | Comprobado el 2027-01-01 en `main`; detalle abajo | aplicado: altura fija en la prueba; falta verla pasar en la nube |
 
 ## Detalle
 
