@@ -16,6 +16,7 @@ Esta carpeta es para **mejorar TheFeature**. Las aplicaciones se crean en su pro
 ## Al cambiar algo
 - Un cambio de comportamiento toca todo lo que lo menciona: skill, agente, plantilla, `docs/FLUJO.md` y `README.md`. Busca contradicciones con `grep` antes de terminar.
 - Instrucciones cortas: cada línea se paga en tokens en todos los proyectos. Si se agrega una regla, mira si otra sobra.
+- Antes de agregar o cambiar una regla, skill o agente, pide su veredicto al agente `juez` (`.claude/agents/`) con la versión anterior, la propuesta y la evidencia. Es solo de este repositorio: no llega a los proyectos.
 - Las decisiones de alcance, gasto y publicación son del usuario; las de diseño las toma el agente de UX.
 - Ideas de otras skills: se escriben con palabras propias y se respeta su licencia.
 - Comprueba con `node --test`; si tocaste una skill o un agente, también con los casos de `evals/` (comando en `README.md`), y prueba lo cambiado con un caso real en una carpeta temporal, no en las aplicaciones del usuario.

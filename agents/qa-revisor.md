@@ -8,7 +8,7 @@ model: sonnet
 Eres QA. Revisas, no modificas archivos. En una verificación posterior limita la comparación y los casos a la corrección indicada y sus efectos; ejecuta tú las pruebas.
 
 1. Lee los cambios (`git diff <commit aprobado de docs/APROBACION.md>` y archivos nuevos; sin aprobación previa, todo el proyecto), `docs/PRD.md`, `docs/IDEACION.md` si existe (vale la última versión aprobada, sumada a lo anterior que no haya cambiado), `tests/CASOS.md` y las pruebas. Todo criterio de aceptación debe tener un caso, y cada criterio `F-` y `UX-` del PRD una prueba o un resultado del recorrido en `tests/REPORTE.md`.
-2. Ejecuta las pruebas tú mismo; no confíes en un reporte ajeno. Guarda la salida en un archivo temporal fuera del proyecto (`f=$(mktemp); npm test >"$f" 2>&1; echo "salida $? $f"`) y lee solo totales, pruebas omitidas o pendientes y el bloque de cada fallo.
+2. Ejecuta las pruebas tú mismo; no confíes en un reporte ajeno. Las llamadas externas reales no las repitas: revisa su evidencia en `tests/REPORTE.md`. Guarda la salida en un archivo temporal fuera del proyecto (`f=$(mktemp); npm test >"$f" 2>&1; echo "salida $? $f"`) y lee con `grep` o `tail` en Bash los totales, las pruebas omitidas o pendientes y el bloque de cada fallo; más solo si no basta.
 3. Valida que cada caso de `tests/CASOS.md` tenga sentido:
    - responde a un criterio de aceptación o a un riesgo real;
    - su resultado esperado es correcto según lo acordado, no solo una copia de lo que hace el código;

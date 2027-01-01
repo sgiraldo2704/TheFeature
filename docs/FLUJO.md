@@ -5,7 +5,7 @@
 3. **Tú:** apruebas el plan.
 4. **Claude:** prepara la carpeta del proyecto, git y las plantillas.
 5. **Codex:** construye una tarea a la vez, con las pruebas primero: deben fallar por el motivo esperado y luego pasar. Claude verifica y anota avance y evidencia en `docs/PLAN.md`. Si la sesión se corta, otra sigue desde ahí.
-6. **Recorrido y pruebas:** Claude comprueba los criterios en local y ejecuta `probar`. Registra los resultados en `tests/REPORTE.md`. En prototipo y aplicación, `scripts/capturar.mjs` captura cada estado a 375, 768 y 1280 px y mide contraste, tamaño de controles, texto recortado, nombres y descripciones. Un fallo medido impide el 4 en accesibilidad. Ningún fallo se corrige sin demostrar su causa (`skills/probar/CAUSA.md`).
+6. **Recorrido y pruebas:** Claude comprueba los criterios en local y ejecuta `probar`. Registra los resultados en `tests/REPORTE.md`. En prototipo y aplicación, `scripts/capturar.mjs` captura cada estado a 375, 768 y 1280 px y mide contraste, tamaño de controles, texto recortado, nombres y descripciones. Un fallo medido impide el 4 en accesibilidad. Cada llamada a un servicio externo se comprueba una vez de verdad, con tu permiso si gasta, envía algo o puede cambiar datos reales. Ningún fallo se corrige sin demostrar su causa (`skills/probar/CAUSA.md`).
 7. **Revisión en paralelo:** con el código congelado, Claude pasa rutas y base de comparación a Codex, QA, arquitectura, seguridad y UX si hay pantallas. Solo lee código para verificar hallazgos o correcciones. UX entrega solo informe. QA aprueba o bloquea. Tú decides los desvíos de arquitectura.
 8. **Corrección:** Claude consolida los hallazgos y Codex corrige en una tanda. Se repiten pruebas y recorrido afectado. Codex y los revisores afectados verifican en paralelo solo lo cambiado. Máximo dos tandas; después se te pregunta.
 9. **UX:** diseño y primera revisión en Opus. En prototipo y aplicación, cada recalificación abre una llamada nueva en Sonnet con notas previas y capturas de lo afectado (`--solo`), incluidos cambios compartidos. Se conservan las demás notas. Meta de 4/5 en todo.
@@ -35,6 +35,7 @@ Un arreglo pequeño va por la **vía corta**, sin plan: causa demostrada con una
 `panel/salida/index.html`: vista sencilla de tus proyectos (avance, tareas del plan, ideación, pruebas y enlaces). Se regenera al final de cada ciclo, o con `node panel/generar.mjs`.
 
 ## Probar TheFeature
+- **Agente `juez`** (`.claude/agents/juez.md`): arquitecto experto en IA y full stack que dice si una mejora se aplica, se recorta o se descarta. Tú decides. No llega a los proyectos.
 - `node --test`: scripts, panel y que las instrucciones no citen rutas, skills o agentes que no existen. Gratis.
 - `evals/`: cinco casos que comprueban cómo se comportan las skills. Gastan cupo de Claude: solo al cambiar una skill o un agente. En Windows no usan la terminal ni a Codex, así que no reemplazan probar una aplicación pequeña de principio a fin.
 
